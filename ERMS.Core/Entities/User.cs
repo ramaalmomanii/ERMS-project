@@ -23,7 +23,7 @@ namespace ERMS.Core.Entities
         public ICollection<ExpenseRequest> ExpenseRequests { get; set; } = new List<ExpenseRequest>();
         public ICollection<ApprovalHistory> ApprovalHistories { get; set; } = new List<ApprovalHistory>();
 
-        public ICollection<RefreshToken> RefreshTokens { get; set; } 
+        public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
 
     }
 }

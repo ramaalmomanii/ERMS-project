@@ -36,6 +36,12 @@ namespace ERMS.Infrastructure.Data
                 .WithMany(u => u.ExpenseRequests)
                 .HasForeignKey(er => er.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<RefreshToken>()
+              .HasOne(rt => rt.User)
+              .WithMany(u => u.RefreshTokens)
+              .HasForeignKey(rt => rt.UserId)
+              .OnDelete(DeleteBehavior.Cascade);
         }
 
     
@@ -127,5 +133,6 @@ namespace ERMS.Infrastructure.Data
                       .OnDelete(DeleteBehavior.Restrict);
             });
         }
+
     }
 }
